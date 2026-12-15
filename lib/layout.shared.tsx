@@ -12,7 +12,7 @@ export const docsOptions: BaseLayoutProps = {
     url: "/",
   },
   searchToggle: { enabled: false },
-  themeSwitch: { enabled: false },
+  themeSwitch: { enabled: true },
 };
 
 export const translations = {

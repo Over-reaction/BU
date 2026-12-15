@@ -1,4 +1,4 @@
-import { DocsLayout } from "fumadocs-ui/layouts/spacious";
+import { DocsLayout } from "@/components/docs-layout";
 import { docsOptions } from "@/lib/layout.shared";
 import { source } from "@/lib/source";
 
