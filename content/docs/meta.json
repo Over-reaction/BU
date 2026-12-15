@@ -1,0 +1,14 @@
+{
+  "title": "BU 文档",
+  "pages": [
+    "index",
+    "installation",
+    "---前端开发---",
+    "...frontend",
+    "---后端开发---",
+    "...backend",
+    "---AI 知识---",
+    "...ai",
+    "..."
+  ]
+}

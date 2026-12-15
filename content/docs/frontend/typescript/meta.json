@@ -1,0 +1,5 @@
+{
+  "title": "TypeScript",
+  "defaultOpen": false,
+  "pages": ["basic", "generics", "..."]
+}

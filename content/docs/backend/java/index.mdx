@@ -1,0 +1,38 @@
+---
+title: Java
+description: 用 JDK 在本地编译和运行第一段 Java 程序。
+---
+
+## 检查环境
+
+打开终端，确认 `java` 和 `javac` 都能输出版本号。前者用来运行程序，后者用来编译源文件。
+
+```bash
+java -version
+javac -version
+```
+
+## 运行第一段代码
+
+新建 `Reading.java`。文件名要和下面的公开类名 `Reading` 一致，包括大小写。
+
+```java title="Reading.java"
+public class Reading {
+    public static void main(String[] args) {
+        String title = "集合";
+        System.out.println("正在阅读" + title);
+    }
+}
+```
+
+在文件所在目录依次执行以下命令。第一条生成 `Reading.class`，第二条运行程序，终端会显示「正在阅读集合」。
+
+```bash
+javac -encoding UTF-8 Reading.java
+java Reading
+```
+
+## 接下来读什么
+
+- [基础语法](./basic.mdx)用变量和条件判断计算剩余页数。
+- [集合与去重](./collection.mdx)用集合整理重复的阅读记录。

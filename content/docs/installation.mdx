@@ -1,0 +1,37 @@
+---
+title: 安装指南
+description: 在本地启动 BU，并生成可直接部署的静态文件。
+---
+
+## 准备环境
+
+本项目使用 Node.js 22.18.0 和 pnpm 11.21.0。打开项目根目录，确认当前版本。
+
+```bash
+node --version
+pnpm --version
+```
+
+## 启动开发环境
+
+首次运行时先安装依赖，再启动开发服务器。
+
+```bash
+pnpm install
+pnpm dev
+```
+
+打开终端显示的地址，默认是 `http://localhost:3000`。点击「开始使用」查看[项目介绍](./index.mdx)。
+
+## 构建与部署
+
+检查代码并生成静态站点。
+
+```bash
+pnpm lint
+pnpm build
+```
+
+运行 `pnpm start` 可以在本地预览构建结果。首次预览时，pnpm 会下载静态文件服务器 `serve`。
+
+将 `out/` 目录中的全部文件上传到静态托管服务，并将目录首页设为 `index.html`。线上无需运行 Node.js。更新文档后，重新构建并发布即可。

@@ -1,0 +1,28 @@
+---
+title: 泛型函数
+description: 提取数组的第一项，同时保留元素类型，并处理空数组。
+---
+
+## 用类型参数关联输入和输出
+
+取出清单第一项的步骤对标题和页码都一样。把元素类型写成 `T`，调用时 TypeScript 就能根据传入的数组推断返回值类型。
+
+```ts title="first.ts"
+function first<T>(items: readonly T[]): T | undefined {
+  return items[0];
+}
+
+const title = first(["数组", "函数"]);
+const page = first([3, 8]);
+const empty = first<string>([]);
+
+console.log(title ?? "暂无文章"); // 数组
+console.log(page ?? 1);          // 3
+console.log(empty ?? "暂无文章"); // 暂无文章
+```
+
+## 空数组怎么处理
+
+空数组没有第一项，所以返回类型里保留了 `undefined`。开启严格类型检查后，`title` 的类型为 `string | undefined`，`page` 的类型为 `number | undefined`。
+
+试着把页码数组改成 `[0, 8]`。`??` 只在左侧是 `null` 或 `undefined` 时使用默认值，因此输出仍然是 `0`。

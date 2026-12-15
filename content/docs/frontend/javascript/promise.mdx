@@ -1,0 +1,45 @@
+---
+title: Promise 与异步操作
+description: 同时等待两份阅读清单，并决定其中一份失败时该显示什么。
+---
+
+## 等待全部结果
+
+用 `Promise.resolve` 模拟两次成功读取。`Promise.all` 会按传入的顺序返回结果，即使第二份清单先准备好，解构得到的第一项仍然是前端清单。
+
+```js title="lists.js"
+async function showTitles() {
+  const frontend = Promise.resolve(["数组", "函数"]);
+  const backend = Promise.resolve(["集合"]);
+
+  const [first, second] = await Promise.all([frontend, backend]);
+  console.log([...first, ...second]); // ["数组", "函数", "集合"]
+}
+
+showTitles().catch(console.error);
+```
+
+## 一份清单读取失败
+
+如果任何一项被拒绝，`Promise.all` 返回的 Promise 也会被拒绝。允许展示部分结果时，可以用 `Promise.allSettled` 等待每项结束，再分别处理。
+
+```js title="partial.js"
+async function showAvailable() {
+  const results = await Promise.allSettled([
+    Promise.resolve(["数组"]),
+    Promise.reject(new Error("后端清单暂时不可用")),
+  ]);
+
+  for (const result of results) {
+    if (result.status === "fulfilled") {
+      console.log(result.value.join("、"));
+    } else {
+      console.log(result.reason.message);
+    }
+  }
+}
+
+showAvailable();
+```
+
+这次会先输出「数组」，再输出「后端清单暂时不可用」。两段示例都使用本地数据，可以离线运行。

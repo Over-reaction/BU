@@ -1,0 +1,29 @@
+---
+title: 基础语法
+description: 用对象表示文章，再把未读文章的标题提取出来。
+---
+
+## 先筛选，再提取
+
+每篇文章有两个字段。`title` 保存标题，`read` 表示是否已读。要显示未读清单，先保留 `read` 为 `false` 的记录，再取出标题。
+
+```js title="unread.js"
+const articles = [
+  { title: "数组", read: true },
+  { title: "函数", read: false },
+];
+
+const unreadTitles = articles
+  .filter((article) => !article.read)
+  .map((article) => article.title);
+
+console.log(unreadTitles); // ["函数"]
+```
+
+`filter` 生成的数组仍然包含完整的文章对象。经过 `map` 后，结果才变成字符串数组。原来的 `articles` 保持不变。
+
+## 为什么要用布尔值
+
+把第二篇文章的 `false` 改成 `"false"` 再运行，结果会变成空数组。非空字符串在条件判断中被视为真，因此这篇文章也被排除了。
+
+看看 [TypeScript 的同一段代码](../typescript/basic.mdx)，就能了解怎样在运行前发现这个问题。

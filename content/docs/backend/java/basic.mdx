@@ -1,0 +1,41 @@
+---
+title: 基础语法
+description: 使用整数、条件判断和方法，给读者显示阅读进度。
+---
+
+## 计算剩余页数
+
+用 `total` 记录总页数，`read` 记录已经读完的页数。先检查两个数是否合理，再区分已读完和仍有剩余两种情况。
+
+```java title="Progress.java"
+public class Progress {
+    static String describe(int total, int read) {
+        if (total < 0 || read < 0 || read > total) {
+            return "页数有误";
+        }
+        int remaining = total - read;
+        if (remaining == 0) {
+            return "已读完";
+        }
+        return "还剩 " + remaining + " 页";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(describe(8, 3));
+        System.out.println(describe(8, 8));
+        System.out.println(describe(8, 9));
+    }
+}
+```
+
+## 检查边界情况
+
+按 [Java 运行步骤](./index.mdx)编译 `Progress.java` 并运行 `java Progress`。对照表格检查三次调用的结果。
+
+| 总页数 | 已读页数 | 输出 |
+| --- | --- | --- |
+| 8 | 3 | 还剩 5 页 |
+| 8 | 8 | 已读完 |
+| 8 | 9 | 页数有误 |
+
+最后一种情况会提前返回，避免向读者显示负数页数。

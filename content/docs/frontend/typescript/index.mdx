@@ -1,0 +1,26 @@
+---
+title: TypeScript
+description: 为阅读记录写下类型约束，再检查一段 JavaScript 里不易发现的错误。
+---
+
+## 在项目中检查类型
+
+把下面的代码保存为项目根目录下的 `reading.ts`。项目已经安装 TypeScript，可以使用本地编译器检查这个文件。
+
+```ts title="reading.ts"
+const title: string = "函数";
+const read: boolean = false;
+
+console.log(read ? "已读" : title); // 函数
+```
+
+```bash
+pnpm exec tsc reading.ts --strict --noEmit --skipLibCheck
+```
+
+`--noEmit` 只做类型检查，不生成 JavaScript 文件。检查成功时终端通常没有输出。把 `false` 换成 `"false"`，再运行命令，编译器会指出字符串不能赋给布尔变量。
+
+## 接下来读什么
+
+- [基础类型](./basic.mdx)把文章标题和阅读状态放进同一个对象类型。
+- [泛型函数](./generics.mdx)编写一个能处理多种数组的函数，并处理空数组。

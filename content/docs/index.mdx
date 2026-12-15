@@ -1,0 +1,61 @@
+---
+title: 项目介绍
+description: BU 收录前端、后端开发笔记与 AI 知识。按主题选择你想阅读的内容。
+---
+
+## 按语言阅读
+
+<Cards className="grid-cols-3">
+  <Card
+    title="JavaScript"
+    description="数组筛选与异步操作"
+    href="/docs/frontend/javascript/"
+  />
+  <Card
+    title="TypeScript"
+    description="对象类型与泛型函数"
+    href="/docs/frontend/typescript/"
+  />
+  <Card
+    title="Java"
+    description="条件判断与集合去重"
+    href="/docs/backend/java/"
+  />
+</Cards>
+
+## AI 知识
+
+<Card
+  title="AI 知识"
+  description="按基础知识、提示词、工具使用、应用开发和实践记录整理笔记。"
+  href="/docs/ai/"
+/>
+
+## 从哪里开始
+
+想对照阅读 JavaScript 和 TypeScript 的写法，可以从[前端开发](./frontend/index.mdx)开始。想用 Java 整理阅读记录，可以从[后端开发](./backend/index.mdx)开始。
+
+要在本地运行 BU，请查看[安装指南](./installation.mdx)。点击左上角的 BU 可以返回首页。
+
+## 修改首页
+
+打开 `app/page.tsx` 即可调整首页标题、按钮和布局。
+首页使用 shadcn/ui 的按钮样式，文档使用 Fumadocs 的侧边栏和目录。
+在文档中切换明暗主题后，首页会沿用你的选择。
+
+## 新增文档
+
+将文章放入对应语言的文件夹。例如，给 JavaScript 增加一篇笔记，可以新建以下文件。
+
+```mdx title="content/docs/frontend/javascript/sort.mdx"
+---
+title: 数组排序
+description: 按阅读时长给文章排序。
+---
+
+## 按时长升序排列
+
+用比较函数决定两篇文章的先后顺序。
+```
+
+保存后访问 `/docs/frontend/javascript/sort/` 即可预览。新文章会自动排在该分类末尾。要指定顺序，在同目录的 `meta.json` 中把 `sort` 放到 `pages` 数组的相应位置。

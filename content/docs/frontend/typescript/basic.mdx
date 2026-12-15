@@ -1,0 +1,32 @@
+---
+title: 基础类型
+description: 为文章对象声明字段，让类型检查发现错误的阅读状态。
+---
+
+## 声明文章类型
+
+在 [JavaScript 示例](../javascript/basic.mdx)中，字符串 `"false"` 会导致筛选结果出错。这里用 `Article` 规定 `read` 只能是布尔值。
+
+```ts title="unread.ts"
+type Article = {
+  title: string;
+  read: boolean;
+};
+
+const articles: Article[] = [
+  { title: "数组", read: true },
+  { title: "函数", read: false },
+];
+
+const unreadTitles = articles
+  .filter((article) => !article.read)
+  .map((article) => article.title);
+
+console.log(unreadTitles); // ["函数"]
+```
+
+## 在编辑器里验证
+
+把鼠标悬停在 `unreadTitles` 上，编辑器会显示推断出的类型 `string[]`。这是因为 `map` 每次都返回一个字符串。
+
+再试着把 `read: false` 改成 `read: "false"`，或者删掉 `title` 字段。两种修改都会触发类型错误。恢复原值后，错误就会消失。
